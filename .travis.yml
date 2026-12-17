@@ -1,0 +1,23 @@
+
+language: java
+
+jdk:
+  - openjdk17
+
+services:
+  - docker
+
+script:
+  - echo "BUILDING JAVA PROJECT"
+  - mvn clean test package
+
+  - echo "BUILDING DOCKER IMAGE"
+  - docker build -t student-marks-calculator .
+
+after_success:
+  - |
+    if [ "$TRAVIS_BRANCH" = "main" ] && [ "$TRAVIS_PULL_REQUEST" = "false" ]; then
+      echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
+      docker tag student-marks-calculator "$DOCKER_USERNAME/student-marks-calculator:latest"
+      docker push "$DOCKER_USERNAME/student-marks-calculator:latest"
+    fi
