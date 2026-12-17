@@ -50,4 +50,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/student-marks-calculator:latest
+          tags: harshiniii13/student-marks-calculator:latest
